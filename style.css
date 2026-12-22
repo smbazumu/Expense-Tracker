@@ -1,0 +1,570 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    background-color: rgb(247, 243, 245);
+    background-image: radial-gradient(circle at 50% 40%, rgb(255, 240, 234) 0%, rgb(246, 236, 245) 60%, rgb(238, 223, 250) 100%);
+    background-attachment: fixed;
+    font-family: "Inconsolata", monospace;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+    max-width: 90rem;
+    padding: 1rem 1rem;
+}
+
+body.dark {
+    background-color: rgb(16, 12, 16);
+    background-image: radial-gradient(circle at 50% 40%, rgb(36, 22, 33) 0%, rgb(18, 14, 20) 60%, rgb(11, 9, 12) 100%);
+    background-attachment: fixed;
+    color: rgb(232, 230, 230);
+}
+
+label {
+    font-size: 0.875rem;
+}
+
+strong {
+    font-size: 1.75rem;
+}
+
+b {
+    font-size: 1rem;
+    color: rgb(160, 157, 157);
+}
+
+p {
+    font-size: 1.125rem;
+}
+
+.other {
+    width: 100%;
+}
+
+.container {
+    display: flex;
+    gap: 0.9375rem;
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.3125rem;
+}
+
+.header p {
+    font-size: 0.875rem;
+}
+
+.header img {
+    width: 1rem;
+    height: 1rem;
+}
+
+.menu {
+    height: auto;
+    padding: 0.9375rem;
+    max-width: 100%;
+    background: white;
+}
+
+body.dark .menu {
+    background: rgb(57, 57, 57);
+    color: rgb(232, 230, 230);
+}
+
+.menu strong,
+.menu b {
+    display: block;
+}
+
+.menu progress,
+.menu input {
+    width: 100%;
+    font-family: "Inconsolata", monospace;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+}
+
+.asideTitle {
+    margin-bottom: 6.25rem;
+    font-size: 0.875rem;
+}
+
+.incomeBox {
+    display: flex;
+    height: 1.875rem;
+    align-items: center;
+    background: white;
+    position: relative;
+    z-index: 1;
+    border-radius: 0.625rem;
+}
+
+body.dark .incomeBox {
+    background: rgb(57, 57, 57);
+}
+
+.incomeBoth input {
+    outline: none;
+    border: none;
+    font-family: "Inconsolata", monospace;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+    width: 100%;
+}
+
+body.dark .incomeBoth input {
+    background: rgb(57, 57, 57);
+    color: rgb(255, 255, 255);
+}
+
+.incomeBoth:has(input:focus) .incomeBox,
+.incomeBoth:has(input:focus) #incomeDescription {
+    box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.4);
+    z-index: 10;
+}
+
+#incomeDescription {
+    position: relative;
+    height: 1.875rem;
+    border-radius: 0.625rem;
+    border: none;
+    outline: none;
+    background: white;
+    z-index: 1;
+    width: 100%;
+}
+
+body.dark #incomeDescription {
+    background: rgb(57, 57, 57);
+}
+
+.budgets {
+    display: flex;
+    position: relative;
+    height: 1.875rem;
+    align-items: center;
+    z-index: 1;
+    border-radius: 0.625rem;
+    margin-bottom: 12.5rem;
+    background: white;
+}
+
+.budgets:has(input:focus-within) {
+    box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.4);
+    z-index: 10;
+}
+
+.main {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+}
+
+.greeting {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+}
+
+.greeting button {
+    background: white;
+    border: none;
+    border-radius: 0.625rem;
+    padding: 0.3125rem 0.9375rem;
+    height: 3.125rem;
+    font-family: "Inconsolata", monospace;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "top-l top-m top-r"
+        "mid-l mid-l mid-r"
+        "bottom bottom bottom";
+    min-height: 100vh;
+    gap: 0.9375rem;
+    width: 100%;
+}
+
+.top-left {
+    grid-area: top-l;
+}
+
+.top-left b {
+    color: green;
+}
+
+.top-middle {
+    grid-area: top-m;
+}
+
+.top-middle b {
+    color: green;
+}
+
+.top-right {
+    grid-area: top-r;
+}
+
+.top-right b {
+    color: red;
+}
+
+.middle-left {
+    grid-area: mid-l;
+    height: 100%;
+    background: white;
+    min-width: 0;
+}
+
+body.dark .middle-left {
+    background: rgb(57, 57, 57);
+    color: rgb(232, 230, 230);
+}
+
+.barchart {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    overflow-x: auto;
+    height: 80%;
+    gap: 0.3125rem;
+    border-bottom: 0.0625rem solid rgb(229, 225, 225);
+    -webkit-overflow-scrolling: touch;
+}
+
+.middle-right {
+    grid-area: mid-r;
+    background: white;
+    min-width: 0;
+}
+
+body.dark .middle-right {
+    background: rgb(57, 57, 57);
+    color: rgb(232, 230, 230);
+}
+
+.bottom {
+    grid-area: bottom;
+    height: 100%;
+    background: white;
+    margin-bottom: 3.125rem;
+    min-width: 0;
+}
+
+body.dark .bottom {
+    background: rgb(57, 57, 57);
+    color: rgb(232, 230, 230);
+}
+
+.menu,
+.info,
+.middle-right,
+.middle-left,
+.bottom {
+    border-radius: 0.625rem;
+    border: none;
+}
+
+.chart p,
+.chart strong {
+    margin-bottom: 0.625rem;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 0;
+    padding: 0.625rem;
+    background: white;
+}
+
+body.dark .info {
+    background: rgb(57, 57, 57);
+    color: rgb(232, 230, 230);
+}
+
+.bar {
+    height: 100%;
+    width: 100%;
+    background: steelblue;
+}
+
+.spending {
+    width: calc(100% / 31);
+    height: 100%;
+    min-width: 0.625rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    position: relative;
+}
+
+.daily {
+    color: rgb(64, 64, 218);
+    order: 1;
+    display: none;
+}
+
+body.dark .daily {
+    color: rgb(156, 209, 77);
+}
+
+.bar {
+    order: 2;
+}
+
+.numDay {
+    order: 3;
+    margin-bottom: 1.25rem;
+}
+
+.bar:hover {
+    filter: brightness(0.8);
+}
+
+.bar:hover+.daily {
+    display: block;
+}
+
+.addexpense {
+    display: none;
+    flex-direction: column;
+    width: 90%;
+    max-width: 25rem;
+    margin: 0 auto;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 0.9375rem;
+    box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.4);
+    z-index: 10;
+    font-family: "Inconsolata", monospace;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+}
+
+.addexpense input,
+.addexpense button,
+.addexpense select {
+    height: 2.5rem;
+    margin-bottom: 0.9375rem;
+    font-family: "Inconsolata", monospace;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+    width: 100%;
+}
+
+.addheader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.addheader img {
+    max-width: 0.875rem;
+    height: 0.875rem;
+}
+
+.bottom {
+    padding: 1.25rem;
+}
+
+.categories,
+.category {
+    display: flex;
+}
+
+.category {
+    justify-content: space-between;
+}
+
+.categories {
+    column-gap: 0.9375rem;
+    margin-top: auto;
+}
+
+.chart {
+    display: flex;
+    flex-direction: column;
+}
+
+.wrapper {
+    width: 100%;
+}
+
+.wrapper progress {
+    min-width: 0;
+    width: 100%;
+}
+
+.overviewheader {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    padding: 0.9375rem;
+}
+
+#monthSelector {
+    height: 2.5rem;
+    border: 0.0625rem solid rgb(222, 220, 220);
+    background: white;
+    border-radius: 0.625rem;
+}
+
+#budget {
+    min-width: 0;
+    width: 100%;
+    overflow-wrap: break-word;
+}
+
+.budgets input {
+    outline: none;
+    border: none;
+    font-family: "Inconsolata", monospace;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+    width: 100%;
+}
+
+body.dark .budgets {
+    background: rgb(57, 57, 57);
+    color: whitesmoke;
+}
+
+#expenseDate {
+    font-family: "Inconsolata", monospace;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+    height: 1.875rem;
+    border-radius: 0.625rem;
+    width: 100%;
+}
+
+body.dark #expenseDate {
+    background: rgb(57, 57, 57);
+    color: rgb(232, 230, 230);
+    outline: none;
+    border: none;
+}
+
+@media (max-width: 64rem) {
+    body {
+        width: 100%;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .menu {
+        width: 100%;
+    }
+
+    .asideTitle {
+        margin-bottom: 2.5rem;
+    }
+
+    .budgets {
+        margin-bottom: 2.5rem;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "top-l"
+            "top-m"
+            "top-r"
+            "mid-l"
+            "mid-r"
+            "bottom";
+        grid-template-rows: auto;
+    }
+
+    .spending {
+        height: 88%;
+    }
+}
+
+@media (max-width: 48rem) {
+    body {
+        max-width: 48rem;
+        padding: 0.675rem 0.675rem;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .categories {
+        flex-direction: column;
+        gap: 0.625rem;
+    }
+
+    .overviewheader {
+        flex-direction: column;
+        gap: 0.9375rem;
+    }
+
+    .spending {
+        height: 70%;
+    }
+}
+
+@media (max-width: 30rem) {
+    body {
+        max-width: 30rem;
+        padding: 0.675rem 0.675rem;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .categories {
+        flex-direction: column;
+        gap: 0.625rem;
+    }
+
+    .overviewheader {
+        flex-direction: column;
+        gap: 0.9375rem;
+    }
+
+    .spending {
+        height: 70%;
+    }
+}
